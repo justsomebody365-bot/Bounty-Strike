@@ -1,0 +1,27 @@
+# Fly.io: `fly launch --copy-config --no-deploy`, then `fly volumes create sb_data --size 1`, then `fly deploy`.
+app = "bountystrike"
+primary_region = "fra"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATA_DIR = "/data"
+
+[[mounts]]
+  source = "sb_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"     # rooms live in memory; don't stop mid-match
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "3s"

@@ -1,0 +1,9 @@
+{
+  "appId": "com.bountystrike.game",
+  "appName": "Bounty Strike",
+  "webDir": "dist",
+  "backgroundColor": "#3fb4ff",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#3fb4ff" } }
+}

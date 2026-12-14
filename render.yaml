@@ -1,0 +1,14 @@
+# Render.com blueprint: New → Blueprint → point at this repo.
+services:
+  - type: web
+    name: bountystrike
+    runtime: docker
+    plan: starter            # free instances sleep when idle, which drops live matches
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: sb-data
+      mountPath: /data
+      sizeGB: 1

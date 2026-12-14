@@ -1,0 +1,1 @@
+{ "name": "Bounty Strike", "short_name": "Bounty Strike", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#0d1116", "theme_color": "#0d1116", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
